@@ -1,14 +1,19 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
-import Shop from './Shop';
-import reportWebVitals from './reportWebVitals';
 import 'react-multi-carousel/lib/styles.css';
+import { RouterProvider } from 'react-router-dom';
+import Navigation from './components/Navigation/Navigation';
+import './index.css';
+import reportWebVitals from './reportWebVitals';
+import { router } from './routes';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <Shop />
+    <RouterProvider router={router}>
+      <Navigation />
+    </RouterProvider>
+
   </React.StrictMode>
 );
 

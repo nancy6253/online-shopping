@@ -1,5 +1,5 @@
-import React from 'react';
-import Footer from './Footer/Footer';
+
+import Footer from './components/Footer/Footer';
 import HeroSection from './components/HeroSection/HeroSection';
 import Category from './components/Sections/Categories/Categories';
 import NewArrivals from './components/Sections/NewArrivals/NewArrivals';
@@ -25,10 +25,10 @@ const Shop = () => {
   return (
     <>
       <HeroSection />
-      <NewArrivals title={content?.pages?.shop?.sections[0].title} data={content?.pages?.shop?.sections[0].data} />
+      <NewArrivals title={content?.newArrivals?.title} data={content?.newArrivals?.data} />
       {content?.pages?.shop?.sections &&
-        content?.pages?.shop?.sections?.map((item, index) => <Category key={item?.title + index} data={item?.pages?.shop?.sections.data} />)}
-      {/* <Footer content={content?.footer}/> */}
+        content?.pages?.shop?.sections?.map((item, index) => <Category key={item?.title + index} {...item} />)}
+      <Footer data={content?.footer} />
     </>
   )
 }

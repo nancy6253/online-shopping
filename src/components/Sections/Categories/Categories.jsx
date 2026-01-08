@@ -1,42 +1,20 @@
-import React from "react";
-import Carousel from "react-multi-carousel";
-import { responsive } from "../../../utils/section.constants";
-import Card from "../../Card/Card";
-import SectionsHeading from "../SectionsHeading/SectionsHeading";
-import "./Categories.css";
+import Card from '../../Card/Card'
+import SectionHeading from '../SectionsHeading/SectionsHeading'
 
-
-
-const Categories = ({title,data}) => {
+const Category = ({title,data}) => {
   return (
     <>
-      <SectionsHeading title={title} />
-      <Carousel
-        responsive={responsive}
-        autoPlay={false}
-        swipeable={true}
-        draggable={false}
-        showDots={false}
-        infinite={false}
-        partialVisible={false}
-        itemClass={"react-slider-custom-item"}
-        className="px-8"
-      >
-        {data &&
-          data.map((j, index) => {
-            return (
-              <Card
-                title={j.title}
-                imagePath={j.imagePath}
-                key={j.title + index}
-                description={j?.description}
-                actionArrow={true}
-              />
-            );
-          })}
-      </Carousel>
+    <SectionHeading title={title}/>
+    <div className='flex items-center px-8 flex-wrap'>
+    {data && data?.map((item,index)=>{
+        return (
+            <Card key={index} title={item?.title} description={item?.description} imagePath={item?.imagePath}
+             actionArrow={true} height={'240px'} width={'200px'}/>
+        )
+    })}
+    </div>
     </>
-  );
-};
+  )
+}
 
-export default Categories;
+export default Category

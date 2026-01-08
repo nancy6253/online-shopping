@@ -1,8 +1,9 @@
-import React from "react";
-import { Wishlist } from "../common/Wishlist";
 import { AccountIcon } from "../common/AccountIcon";
+import { Wishlist } from "../common/Wishlist";
 // import { Link } from "react-router-dom";
 import { CartIcon } from "../common/CartIcon";
+import { Link, NavLink } from "react-router-dom";
+import './Navigation.css'
 
 const Navigation = () => {
   return (
@@ -17,16 +18,16 @@ const Navigation = () => {
         {/* NAVIGATION ITEMS */}
         <ul className="flex gap-14  ">
           <li className="text-gray-700 hover:text-black">
-            <a href="/">Shop</a>
+            <NavLink className={({isActive}) => isActive ? 'active-link' : ''} to="/">Shop</NavLink>
           </li>
           <li className="text-gray-700 hover:text-black">
-            <a href="/mens">Mens</a>
+            <NavLink className={({isActive}) => isActive ? 'active-link' : ''} to="/men">Mens</NavLink>
           </li>
           <li className="text-gray-700 hover:text-black">
-            <a href="/womens">Womens</a>
+            <NavLink className={({isActive}) => isActive ? 'active-link' : ''} to="/women">Womens</NavLink>
           </li>
           <li className="text-gray-700 hover:text-black">
-            <a href="/kids">Kids</a>
+            <NavLink className={({isActive}) => isActive ? 'active-link' : ''} to="/kids">Kids</NavLink>
           </li>
         </ul>
       </div>
@@ -64,9 +65,9 @@ const Navigation = () => {
             </button>
           </li>
           <li>
-            {/* <Link to="/cart-items" className="flex flex-wrap"> */}
+            <Link to="/cart-items" className="flex flex-wrap">
               <CartIcon />
-            {/* </Link> */}
+            </Link>
           </li>
         </ul>
       </div>

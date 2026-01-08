@@ -1,7 +1,7 @@
 import React from "react";
 import ArrowIcon from "../common/ArrowIcon";
 
-const Card = ({
+const   Card = ({
   imagePath,
   title,
   description,
